@@ -13,8 +13,15 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/' do        
-        erb(:'todos/index')
+    get '/' do
+      @kategorier = db.execute("SELECT * FROM katergorier")
+      
+      @todos = db.execute("SELECT * FROM todos WHERE done = 0")
+      @done_todos = db.execute("SELECT * FROM todos WHERE done = 1")
+    
+      erb(:'todos/index')
     end
+
+    
 
 end
