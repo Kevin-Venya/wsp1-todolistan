@@ -1,48 +1,36 @@
-<header>
-    <h1>Todolistan</h1>
-</header>
-
-<nav>
-  <ul>
-    <li><a href="/todos">ToDos</a></li>
-    <li><a href="/kategorier">Kategorier</a></li>
-  </ul>
-</nav>
+<h1>Todolistan</h1>
 
 <main>
-    <h2>ToDos</h1>
+    <a href="/todos/new">Skapa ny ToDo</a>
+    <h2>Att göra</h2>
     <ul>
-        <% @fruits.each do |fruit| %>
+        <% @todos.each do |todo| %>
         <li>
-            <a href="/fruits/<%= fruit['id'] %>"><%= fruit['name'] %></a>
+            <a href="/todos/<%= todo['id'] %>"><%= todo['name'] %></a>
+            <span> - <%= todo['description'] %></span>
 
-            <form action="/fruits/<%= fruit['id'] %>/edit" method="get" style="display:inline;">
+            <form action="/todos/<%= todo['id'] %>/edit" method="get" style="display:inline;">
                 <input type="submit" value="Redigera">
             </form>
 
-            <form action="/fruits/<%= fruit['id'] %>/delete" method="post" style="display:inline;">
+            <form action="/todos/<%= todo['id'] %>/delete" method="post" style="display:inline;">
                 <input type="submit" value="Ta bort">
             </form>
+        </li>
+        <% end %>
+    </ul>
 
-            <a href="/categories/<%= fruit['category_id'] %>"><%= fruit['category_name'] %></a>
+    <h2>Klara</h2>
+    <ul>
+        <% @done_todos.each do |todo| %>
+        <li>
+            <del><%= todo['name'] %></del>
+            <span> - <%= todo['description'] %></span>
 
+            <form action="/todos/<%= todo['id'] %>/delete" method="post" style="display:inline;">
+                <input type="submit" value="Ta bort">
+            </form>
         </li>
         <% end %>
     </ul>
 </main>
-
-<main>
-    <h2>Färdiga</h1>
-    <ul>
-        <li>
-            <p>Köpa mjölk<p>
-        </li>
-        <li>
-            <p>Köpa ägg<p>
-        </li>
-    </ul>
-</main>
-
-<footer>
-</footer>
-  

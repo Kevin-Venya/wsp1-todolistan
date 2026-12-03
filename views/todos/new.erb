@@ -1,0 +1,22 @@
+<h1>Ny ToDo</h1>
+
+<main>
+  <form action="/todos" method="post">
+    <div>
+      <label for="name">Uppgift:</label><br>
+      <input type="text" id="name" name="name" placeholder="Vad ska göras?" required>
+    </div>
+
+    <br>
+
+    <div>
+      <label for="description">Beskrivning:</label><br>
+      <textarea id="description" name="description" placeholder="Beskrivning (valfritt)"></textarea>
+    </div>
+
+    <br>
+
+    <input type="submit" value="Skapa ToDo">
+    <a href="/">Avbryt</a>
+  </form>
+</main>

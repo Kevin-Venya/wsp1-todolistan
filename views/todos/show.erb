@@ -1,0 +1,7 @@
+<h1><%= @todo['name'] %></h1>
+
+<p><strong>Beskrivning:</strong> <%= @todo['description'] %></p>
+<p><strong>Status:</strong> <%= @todo['completed'] == 1 ? 'Klar' : 'Att göra' %></p>
+
+<a href="/todos/<%= @todo['id'] %>/edit">Redigera</a> |
+<a href="/">Tillbaka till listan</a>

@@ -1,0 +1,31 @@
+<h1>Redigera ToDo</h1>
+
+<main>
+  <form action="/todos/<%= @todo['id'] %>/update" method="post">
+    <div>
+      <label for="name">Uppgift:</label><br>
+      <input type="text" id="name" name="name" value="<%= @todo['name'] %>" required>
+    </div>
+
+    <br>
+
+    <div>
+      <label for="description">Beskrivning:</label><br>
+      <textarea id="description" name="description"><%= @todo['description'] %></textarea>
+    </div>
+
+    <br>
+
+    <div>
+      <label>
+        <input type="checkbox" name="completed" value="1" <%= 'checked' if @todo['completed'] == 1 %>>
+        Klar
+      </label>
+    </div>
+
+    <br>
+
+    <input type="submit" value="Spara ändringar">
+    <a href="/">Avbryt</a>
+  </form>
+</main>
